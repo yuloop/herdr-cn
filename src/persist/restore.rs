@@ -586,6 +586,10 @@ fn restore_tab(
         let handoff_agent_state = imported_runtime
             .as_ref()
             .and_then(|imported| imported.state.agent_state.clone());
+        #[cfg(unix)]
+        let handoff_program_status = imported_runtime
+            .as_ref()
+            .and_then(|imported| imported.state.program_status.clone());
         let pending_native_agent_restore = if was_imported {
             None
         } else {
